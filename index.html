@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სამზარეულოში ბარბარიზმების გარეშე — ქართული ენის კულინარიული ზინი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       დიზაინის ტოკენები და საბაზისო სტილები (ნეო-ბრუტალიზმი / კულინარიული ზინი)
+       ===================================================================== */
+    :root {
+      --bg: #FAF3E3;
+      --surface: #FFFDF7;
+      --ink: #1C1917;
+      --ink-soft: #44403C;
+      --red: #E6392E;
+      --red-soft: #FEE2E2;
+      --green: #1F8A5B;
+      --green-soft: #DCFCE7;
+      --yellow: #FACC15;
+      --yellow-soft: #FEF9C3;
+      --blue: #2563EB;
+      --blue-soft: #DBEAFE;
+      --orange: #EA580C;
+      --orange-soft: #FFEDD5;
+      --border: 2.5px solid #1C1917;
+      --shadow: 5px 5px 0 #1C1917;
+      --shadow-sm: 3px 3px 0 #1C1917;
+      --shadow-lg: 8px 8px 0 #1C1917;
+      --radius: 14px;
+      --font-sans: 'Noto Sans Georgian', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.14) 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .section {
+      padding: 72px 0;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transform: rotate(-1.5deg);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 650px;
+    }
+
+    /* ღილაკები ჩრდილის ჩაწევის ეფექტით */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1C1917;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 #1C1917;
+    }
+
+    .btn-yellow { background: var(--yellow); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-dark { background: var(--ink); color: var(--yellow); }
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 10px; }
+
+    /* =====================================================================
+       Sticky ჰედერი და ნავიგაცია
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 243, 227, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+    }
+
+    .logo-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      transform: rotate(-1.5deg);
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .logo-sticker:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: all 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 #1C1917;
+    }
+
+    .learned-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-soft);
+      border: var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 #1C1917;
+    }
+
+    .hamburger {
+      display: none;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 2px 2px 0 #1C1917;
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      padding: 12px 20px 18px;
+      border-top: var(--border);
+      background: var(--surface);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-menu a {
+      padding: 10px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-weight: 800;
+      background: var(--bg);
+    }
+
+    /* =====================================================================
+       Hero სექცია + SVG სტიკერები
+       ===================================================================== */
+    .hero {
+      padding: 52px 0 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      transform: rotate(-2deg);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .marker-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      padding: 0 6px;
+      color: #fff;
+      background: var(--red);
+      border: var(--border);
+      box-shadow: 4px 4px 0 #1C1917;
+      border-radius: 10px;
+      transform: rotate(-1.2deg);
+      margin-top: 6px;
+    }
+
+    .hero-text {
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      max-width: 610px;
+      margin: 0 0 28px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .zine-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: 18px;
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      transform: rotate(2deg);
+      position: relative;
+    }
+
+    .zine-stamp {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      background: var(--red);
+      color: #fff;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      transform: rotate(7deg);
+    }
+
+    .zine-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--bg);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .zine-pair:last-child { margin-bottom: 0; }
+    .zine-wrong { color: var(--red); text-decoration: line-through; text-decoration-thickness: 2.5px; }
+    .zine-right { color: var(--green); }
+
+    .floating-svg {
+      position: absolute;
+      pointer-events: none;
+      filter: drop-shadow(3px 3px 0 #1C1917);
+    }
+
+    /* =====================================================================
+       უწყვეტი მორბენალი ლენტი (Marquee Ticker)
+       ===================================================================== */
+    .marquee-wrap {
+      background: var(--ink);
+      color: var(--yellow);
+      border-top: var(--border);
+      border-bottom: var(--border);
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: marqueeScroll 32s linear infinite;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .marquee-item .m-white { color: #fff; }
+    .marquee-item .m-star { color: var(--red); font-size: 1.1rem; }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       სტატისტიკის დაფა და წარმოშობის დიაგრამა
+       ===================================================================== */
+    .stats-section {
+      padding: 36px 0 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box.accent-yellow { background: var(--yellow-soft); }
+    .stat-box.accent-green { background: var(--green-soft); }
+    .stat-box.accent-blue { background: var(--blue-soft); }
+    .stat-box.accent-orange { background: var(--orange-soft); }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .origin-chart-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    .origin-chart-title {
+      font-weight: 900;
+      font-size: 1rem;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chart-bar-wrap {
+      display: flex;
+      height: 28px;
+      border: var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .chart-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      transition: width 0.4s ease;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* =====================================================================
+       ინტერაქციული კატალოგი და 3D Flip ბარათები
+       ===================================================================== */
+    .controls-panel {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border: var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      box-shadow: inset 2px 2px 0 rgba(28, 25, 23, 0.08);
+    }
+
+    .search-input:focus {
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-right: 4px;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      background: var(--yellow-soft);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--yellow);
+      box-shadow: 2px 2px 0 rgba(28, 25, 23, 0.35);
+    }
+
+    .progress-bar-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed rgba(28, 25, 23, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1 1 200px;
+      height: 16px;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* 3D ბარათების ბადე */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .flip-card {
+      background: transparent;
+      min-height: 315px;
+      perspective: 1200px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 315px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card:focus-visible .flip-face {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #F4FBF7;
+    }
+
+    .flip-card.is-learned .flip-front {
+      border-color: var(--green);
+      box-shadow: 5px 5px 0 var(--green);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--bg);
+    }
+
+    .tag-pill.origin-ru { background: var(--orange-soft); }
+    .tag-pill.origin-en { background: var(--blue-soft); }
+    .tag-pill.origin-fr { background: var(--yellow-soft); }
+
+    .stamp-badge {
+      padding: 3px 9px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      transform: rotate(3deg);
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 #1C1917;
+    }
+
+    .stamp-red { background: var(--red); color: #fff; }
+    .stamp-blue { background: var(--blue); color: #fff; }
+    .stamp-green { background: var(--green); color: #fff; transform: rotate(-2deg); }
+
+    .card-word {
+      margin: 12px 0 6px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .card-etym {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .card-phrase {
+      background: var(--bg);
+      border: 2px dashed rgba(28, 25, 23, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .card-footer-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-top: 10px;
+    }
+
+    .correct-word {
+      margin: 8px 0 8px;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1.22;
+    }
+
+    .corrected-sentence {
+      font-size: 0.86rem;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .strike-red {
+      color: var(--red);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      font-weight: 700;
+    }
+
+    .highlight-green {
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+
+    .back-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .source-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+    }
+
+    .learn-btn {
+      padding: 5px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--surface);
+      box-shadow: 2px 2px 0 #1C1917;
+      transition: all 0.1s ease;
+    }
+
+    .learn-btn.learned {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       თამაში #1 — „იპოვე ბარბარიზმი ტექსტში!“
+       ===================================================================== */
+    .game-shell {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border: var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn.active {
+      background: var(--yellow);
+    }
+
+    .corrector-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .text-stage {
+      background: var(--bg);
+      border: var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      font-size: 1.04rem;
+      line-height: 2;
+      position: relative;
+    }
+
+    .token {
+      display: inline-block;
+      padding: 0 3px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.12s ease;
+      font-weight: 500;
+    }
+
+    .token:hover {
+      background: rgba(250, 204, 21, 0.45);
+    }
+
+    .token.found {
+      background: var(--red-soft);
+      color: var(--red);
+      text-decoration: line-through;
+      text-decoration-thickness: 2.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      margin-right: 2px;
+      cursor: default;
+    }
+
+    .token-fix {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.85em;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 7px;
+      border: 1.8px solid var(--ink);
+      margin: 0 4px 0 2px;
+      vertical-align: baseline;
+      box-shadow: 2px 2px 0 #1C1917;
+      animation: popIn 0.25s ease;
+    }
+
+    .token.hint-glow {
+      background: var(--yellow);
+      box-shadow: 0 0 0 3px var(--orange);
+      animation: pulseHint 0.9s ease infinite;
+    }
+
+    .token.shake {
+      animation: shakeIt 0.35s ease;
+      background: var(--blue-soft);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes shakeIt {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* ჩატის ბუშტები */
+    .chat-bubble {
+      background: #fff;
+      border: var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      box-shadow: 3px 3px 0 #1C1917;
+      max-width: 92%;
+    }
+
+    .chat-bubble.me {
+      margin-left: auto;
+      background: #FEF9C3;
+    }
+
+    .chat-sender {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .corrector-sidebar {
+      background: var(--yellow-soft);
+      border: var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notebook-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+
+    .notebook-item {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      animation: popIn 0.2s ease;
+    }
+
+    .toast-inline {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .win-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--green);
+      color: #fff;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 12px;
+      font-weight: 900;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .win-banner.show {
+      display: block;
+      animation: popIn 0.3s ease;
+    }
+
+    /* =====================================================================
+       თამაში #2 — ბლიც-ქვიზი
+       ===================================================================== */
+    .quiz-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .hud-pill {
+      padding: 5px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .quiz-question {
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 900;
+      margin: 20px 0 18px;
+      line-height: 1.35;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 14px 16px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--yellow-soft);
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: var(--border);
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; animation: popIn 0.2s ease; }
+    .quiz-feedback.ok { background: var(--green-soft); }
+    .quiz-feedback.no { background: var(--red-soft); }
+
+    .quiz-result-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .result-score {
+      font-family: var(--font-mono);
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+
+    /* =====================================================================
+       ბონუს-სექცია: „ბარბარიზმი VS ტერმინი“ + Accordion
+       ===================================================================== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .compare-card {
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .compare-card.bad { background: var(--red-soft); }
+    .compare-card.good { background: var(--blue-soft); }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .acc-item {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .acc-trigger:hover { background: var(--yellow-soft); }
+
+    .acc-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 1.2rem;
+    }
+
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    .acc-item.open .acc-body {
+      max-height: 260px;
+      padding: 0 20px 18px;
+      border-top: 2px dashed rgba(28, 25, 23, 0.2);
+      padding-top: 14px;
+    }
+
+    /* =====================================================================
+       სტიკერ-დაფა — „დაამატე შენი ბარბარიზმი“
+       ===================================================================== */
+    .board-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .stickers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .user-sticker {
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      padding: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .user-sticker:nth-child(3n+1) { background: #FEF9C3; transform: rotate(-1deg); }
+    .user-sticker:nth-child(3n+2) { background: #DCFCE7; transform: rotate(1deg); }
+    .user-sticker:nth-child(3n+3) { background: #DBEAFE; transform: rotate(-0.6deg); }
+
+    .del-sticker {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+    }
+
+    .del-sticker:hover { background: var(--red); color: #fff; }
+
+    /* =====================================================================
+       მოდალური ფანჯარა (შემთხვევითი სიტყვა)
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: 18px;
+      padding: 26px;
+      max-width: 460px;
+      width: 100%;
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+
+    /* =====================================================================
+       კონფეტის ნაწილაკები
+       ===================================================================== */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid #1C1917;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* =====================================================================
+       ფუტერი და წყაროები
+       ===================================================================== */
+    .site-footer {
+      margin-top: 48px;
+      background: var(--ink);
+      color: #FAF3E3;
+      border-top: var(--border);
+      padding: 46px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .source-box {
+      background: #292524;
+      border: 2px solid #57534E;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .source-link {
+      color: var(--yellow);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px dashed #57534E;
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #D6D3D1;
+    }
+
+    /* =====================================================================
+       რესპონსიულობა
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: auto; }
+      .corrector-layout { grid-template-columns: 1fr; }
+      .board-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .stickers-grid { grid-template-columns: 1fr; }
+      .section { padding: 52px 0; }
+      .learned-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- კონფეტის ფენა -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       Sticky ჰედერი
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-sticker" aria-label="მთავარი გვერდი">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+          <line x1="6" y1="17" x2="18" y2="17"/>
+        </svg>
+        სამზარეულოს ენა
+      </a>
+
+      <nav aria-label="მთავარი ნავიგაცია">
+        <ul class="nav-links">
+          <li><a href="#catalog">კატალოგი</a></li>
+          <li><a href="#corrector">იპოვე ტექსტში</a></li>
+          <li><a href="#quiz">ქვიზი</a></li>
+          <li><a href="#compare">ტერმინი VS ბარბარიზმი</a></li>
+          <li><a href="#add-word">დაამატე სიტყვა</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="learned-pill" id="header-learned">ნასწავლი: 0 / 24</span>
+        <button class="hamburger" id="menu-toggle" aria-label="მენიუს გახსნა" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#catalog">კატალოგი (24 სიტყვა)</a>
+      <a href="#corrector">იპოვე ტექსტში</a>
+      <a href="#quiz">ბლიც-ქვიზი</a>
+      <a href="#compare">ტერმინი VS ბარბარიზმი</a>
+      <a href="#add-word">დაამატე სიტყვა</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Hero სექცია
+       ===================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#E6392E" stroke="#1C1917" stroke-width="2" aria-hidden="true">
+              <path d="M12 2c2.5 3.5 5 6.5 5 10a5 5 0 1 1-10 0c0-3.5 2.5-6.5 5-10z"/>
+            </svg>
+            ქართული ენის კულინარიული ზინი • 2026
+          </span>
+
+          <h1 class="hero-title">
+            სამზარეულოში<br />
+            <span class="marker-highlight">ბარბარიზმების გარეშე</span>
+          </h1>
+
+          <p class="hero-text">
+            „დუხოვკა“ და „სკავაროდკა“ ყველამ იცის — მოდი, რეალური სამზარეულოსა და ფუდ-ბლოგების იმ სიტყვებს ჩავუღრმავდეთ, ყოველდღე რომ გაისმის და ხშირად ქართული შესატყვისიც დავიწყებული გვაქვს.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-yellow">კატალოგის გახსნა ↓</a>
+            <a href="#quiz" class="btn btn-green">ითამაშე ქვიზი →</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- დეკორატიული SVG ილუსტრაცია: ტაფა -->
+          <svg class="floating-svg" style="top:-18px; left:6px; transform:rotate(-14deg);" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="24" cy="30" r="18" fill="#1C1917"/>
+            <circle cx="24" cy="30" r="13" fill="#FFFDF7"/>
+            <circle cx="21" cy="27" r="6" fill="#FACC15" stroke="#1C1917" stroke-width="2.5"/>
+            <rect x="38" y="26" width="22" height="8" rx="4" transform="rotate(14 38 26)" fill="#EA580C" stroke="#1C1917" stroke-width="2.5"/>
+          </svg>
+
+          <!-- ზინის საჩვენებელი ბარათი -->
+          <div class="zine-card">
+            <span class="zine-stamp">სწრაფი ჩეკი!</span>
+            <div style="font-weight:900; font-size:0.86rem; color:var(--ink-soft); margin-bottom:12px;">
+              სამზარეულოს მინი-ლექსიკონი
+            </div>
+            <div class="zine-pair">
+              <span class="zine-wrong">შუმოვკა</span>
+              <span>→</span>
+              <span class="zine-right">ქაფქირი</span>
+            </div>
+            <div class="zine-pair">
+              <span class="zine-wrong">დარედიუსება</span>
+              <span>→</span>
+              <span class="zine-right">ჩადუღება</span>
+            </div>
+            <div class="zine-pair">
+              <span class="zine-wrong">პროსლოიკა</span>
+              <span>→</span>
+              <span class="zine-right">შუა ფენა</span>
+            </div>
+            <div class="zine-pair">
+              <span class="zine-wrong">ფლაფი</span>
+              <span>→</span>
+              <span class="zine-right">ფაფუკი</span>
+            </div>
+          </div>
+
+          <!-- დეკორატიული SVG ილუსტრაცია: ბაზილიკის ფოთოლი -->
+          <svg class="floating-svg" style="bottom:-14px; right:10px; transform:rotate(12deg);" width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M12 52C12 24 30 10 52 10C52 32 38 50 12 52Z" fill="#1F8A5B" stroke="#1C1917" stroke-width="3"/>
+            <path d="M12 52L42 20" stroke="#1C1917" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- უწყვეტი მორბენალი ლენტი (Marquee) -->
+    <div class="marquee-wrap" aria-label="ბარბარიზმების სწრაფი სია">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- სტატისტიკის დაფა და წარმოშობის დიაგრამა -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-box accent-yellow">
+            <div class="stat-num">24</div>
+            <div class="stat-label">გადარჩეული სიტყვა</div>
+          </div>
+          <div class="stat-box accent-green">
+            <div class="stat-num">4</div>
+            <div class="stat-label">კატეგორია</div>
+          </div>
+          <div class="stat-box accent-orange">
+            <div class="stat-num">3</div>
+            <div class="stat-label">ენობრივი წყარო</div>
+          </div>
+          <div class="stat-box accent-blue">
+            <div class="stat-num">2</div>
+            <div class="stat-label">ინტერაქციული თამაში</div>
+          </div>
+        </div>
+
+        <div class="origin-chart-card">
+          <div class="origin-chart-title">
+            <span>სიტყვების განაწილება ენობრივი წარმოშობის მიხედვით</span>
+            <span class="mono" style="font-size:0.82rem; color:var(--ink-soft);">სულ: 24 სიტყვა</span>
+          </div>
+          <div class="chart-bar-wrap" id="origin-chart-bar"></div>
+          <div class="chart-legend" id="origin-chart-legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ინტერაქციული კატალოგი — 24 გადასაბრუნებელი 3D ბარათი
+         ===================================================================== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">3D ბარათების კატალოგი</span>
+            <h2 class="section-title">24 კულინარიული ბარბარიზმი და სლენგი</h2>
+            <p class="section-desc">
+              დააკლიკე ნებისმიერ ბარათს (ან დააჭირე Enter-ს) და ნახე ქართული შესატყვისი, შესწორებული წინადადება და განმარტება.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-yellow btn-sm" id="btn-random">შემთხვევითი სიტყვა</button>
+            <button class="btn btn-sm" id="btn-flip-all">ყველას გადაბრუნება</button>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="controls-top">
+            <div class="search-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1917" stroke-width="2.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="search-input" class="search-input" placeholder="მოძებნე ბარბარიზმით, ქართული შესატყვისით ან ფრაზით..." />
+            </div>
+            <button class="btn btn-sm" id="btn-reset-filters">ფილტრების გასუფთავება</button>
+          </div>
+
+          <div class="filter-row" id="cat-filters">
+            <span class="filter-label">კატეგორია:</span>
+          </div>
+
+          <div class="filter-row" id="origin-filters">
+            <span class="filter-label">წყარო/ტიპი:</span>
+          </div>
+
+          <div class="progress-bar-card">
+            <strong style="font-size:0.88rem;">შენი პროგრესი:</strong>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="mono" id="progress-text" style="font-size:0.86rem; font-weight:700;">0 / 24 (0%)</span>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         თამაში #1 — „იპოვე ბარბარიზმი ტექსტში!“
+         ===================================================================== -->
+    <section class="section" id="corrector" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" style="background:var(--orange-soft);">ინტერაქციული თამაში #1</span>
+            <h2 class="section-title">იპოვე ბარბარიზმი ტექსტში!</h2>
+            <p class="section-desc">
+              გახდი კორექტორი: დააკლიკე ტექსტში ჩამალულ ბარბარიზმებს — წითელი მარკერით გადაიხაზება და გვერდით სუფთა ქართული შესატყვისი გამოჩნდება.
+            </p>
+          </div>
+        </div>
+
+        <div class="game-shell">
+          <div class="tabs-row">
+            <div class="tab-group">
+              <button class="tab-btn active" data-tab="recipe">შეფის რეცეპტი (8)</button>
+              <button class="tab-btn" data-tab="chat">სამზარეულოს ჩატი (8)</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-yellow btn-sm" id="btn-hint">მინიშნება</button>
+              <button class="btn btn-sm" id="btn-reveal-all">ყველას გახსნა</button>
+              <button class="btn btn-sm" id="btn-reset-game">თავიდან დაწყება</button>
+            </div>
+          </div>
+
+          <div class="corrector-layout">
+            <div>
+              <div class="text-stage" id="text-stage"></div>
+              <div class="toast-inline" id="corrector-toast"></div>
+              <div class="win-banner" id="corrector-win">
+                ყოჩაღ! ყველა ბარბარიზმი იპოვე და ტექსტი სუფთა ქართულად გაასუფთავე!
+              </div>
+            </div>
+
+            <aside class="corrector-sidebar">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:0.98rem;">კორექტორის ბლოკნოტი</strong>
+                <span class="mono" id="found-counter" style="background:var(--ink);color:var(--yellow);padding:3px 9px;border-radius:8px;font-size:0.82rem;font-weight:700;">0 / 8</span>
+              </div>
+              <ul class="notebook-list" id="notebook-list">
+                <li style="font-size:0.86rem;color:var(--ink-soft);">აქ გამოჩნდება შენ მიერ ნაპოვნი ბარბარიზმები და მათი სწორი შესატყვისები.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         თამაში #2 — ბლიც-ქვიზი
+         ===================================================================== -->
+    <section class="section" id="quiz" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" style="background:var(--green-soft);">ინტერაქციული თამაში #2</span>
+            <h2 class="section-title">ბლიც-ქვიზი (10 კითხვა)</h2>
+            <p class="section-desc">
+              შეამოწმე, რამდენად კარგად იცნობ ქართულ კულინარიულ ლექსიკას. ყოველ თამაშში კითხვები თავიდან ირევა!
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quiz-card"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ბონუს-სექცია — „ბარბარიზმი VS ტერმინი“
+         ===================================================================== -->
+    <section class="section" id="compare" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" style="background:var(--blue-soft);">კვლევითი ბლოკი</span>
+            <h2 class="section-title">ბარბარიზმი VS ტერმინი: სად გადის ზღვარი?</h2>
+            <p class="section-desc">
+              ყველა უცხოური სიტყვა ბარბარიზმი არ არის. აი, როგორ უნდა გავარჩიოთ ზედმეტი ნასესხობა აუცილებელი პროფესიული ტერმინისგან.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card bad">
+            <h3 style="margin:0 0 8px; font-weight:900; color:var(--red);">როდის არის ბარბარიზმი?</h3>
+            <p style="margin:0; font-size:0.96rem;">
+              როცა ქართულში უკვე გვაქვს ზუსტი, ბუნებრივი და გასაგები შესატყვისი, მაგრამ ჩვევის ან მოდის გამო მაინც უცხოურ სიტყვას ვიყენებთ (მაგ. <strong>„შუმოვკა“</strong> ქაფქირის ნაცვლად, <strong>„კრისპი“</strong> ხრაშუნას ნაცვლად).
+            </p>
+          </div>
+          <div class="compare-card good">
+            <h3 style="margin:0 0 8px; font-weight:900; color:var(--blue);">როდის არის პროფესიული ტერმინი?</h3>
+            <p style="margin:0; font-size:0.96rem;">
+              როცა სპეციალიზებული ნასესხობა საერთაშორისო კულინარიულ ენაში დამკვიდრდა და ზუსტად აღწერს კონკრეტულ ტექნიკას ან კულტურულ ცნებას — თუმცა ყოველდღიურ საუბარში ქართული ახსნა ხშირად მაინც უკეთესია.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-list" id="accordion-list"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ინტერაქციული სტიკერ-დაფა — „დაამატე შენი ბარბარიზმი“
+         ===================================================================== -->
+    <section class="section" id="add-word" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" style="background:var(--yellow);">ინტერაქციული დაფა</span>
+            <h2 class="section-title">დაამატე შენი ბარბარიზმი</h2>
+            <p class="section-desc">
+              შენს სამზარეულოში ან ფუდ-ბლოგებში სხვა საინტერესო ბარბარიზმი შეგხვდა? ჩაამატე სტიკერ-დაფაზე — ბრაუზერში შეინახება.
+            </p>
+          </div>
+        </div>
+
+        <div class="board-grid">
+          <form class="form-card" id="add-word-form">
+            <div class="field">
+              <label for="inp-wrong">ბარბარიზმი / სლენგი *</label>
+              <input id="inp-wrong" type="text" required placeholder="მაგ. შიპცები" />
+            </div>
+            <div class="field">
+              <label for="inp-right">ქართული შესატყვისი *</label>
+              <input id="inp-right" type="text" required placeholder="მაგ. სამზარეულოს მაშა" />
+            </div>
+            <div class="field">
+              <label for="inp-origin">წარმოშობის ენა</label>
+              <select id="inp-origin">
+                <option value="რუსული">რუსული</option>
+                <option value="ინგლისური">ინგლისური</option>
+                <option value="ფრანგული">ფრანგული</option>
+                <option value="სხვა">სხვა</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inp-example">მოკლე მაგალითი (არასავალდებულო)</label>
+              <textarea id="inp-example" rows="2" placeholder="მაგ. „შიპცებით გადააბრუნე სტეიკი.“"></textarea>
+            </div>
+            <button type="submit" class="btn btn-yellow" style="width:100%;">სტიკერის დამატება +</button>
+          </form>
+
+          <div>
+            <div class="stickers-grid" id="stickers-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- მოდალური ფანჯარა (შემთხვევითი სიტყვა) -->
+  <div class="modal-overlay" id="random-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="del-sticker" id="modal-close" aria-label="დახურვა">✕</button>
+      <div id="modal-content"></div>
+      <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end;">
+        <button class="btn btn-yellow btn-sm" id="modal-next">სხვა სიტყვა ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ფუტერი და წყაროები
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="margin:0 0 10px; font-weight:900; color:var(--yellow);">სამზარეულოში ბარბარიზმების გარეშე</h3>
+          <p style="margin:0; color:#E7E5E4; font-size:0.95rem; max-width:520px;">
+            საგანმანათლებლო და კვლევითი ინტერნეტრესურსი, შექმნილი ქართული ენის საუნივერსიტეტო დავალებისთვის. მიზანი — პოპულარული, ცოცხალი და ინტერაქციული ფორმით ვაჩვენოთ, რამდენად მდიდარია ქართული კულინარიული ლექსიკა.
+          </p>
+        </div>
+
+        <div class="source-box">
+          <div style="font-weight:900; margin-bottom:10px;">წყაროები და მეთოდოლოგია</div>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem; display:flex; flex-direction:column; gap:6px; color:#E7E5E4;">
+            <li><a href="https://barbarisms.ge" target="_blank" rel="noopener noreferrer" class="source-link">barbarisms.ge</a> — ბარბარიზმების ლექსიკონი (ძირითადი წყარო ლექსიკონში შეტანილი ბარბარიზმების გადასამოწმებლად).</li>
+            <li><a href="https://ena.ge" target="_blank" rel="noopener noreferrer" class="source-link">ena.ge</a> — ქართული ენის ლექსიკონი და ნორმატიული მასალა.</li>
+            <li><strong>მეთოდოლოგიური შენიშვნა:</strong> თითოეულ ბარათზე ცხადად არის გამიჯნული ლექსიკონში დაფიქსირებული ბარბარიზმები და თანამედროვე ფუდ-სლენგი / ინგლისური კალკები.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>ქართული ენის ინტერნეტრესურსი • კულინარიული ბარბარიზმები • 2026</span>
+        <span>სუფთა ქართულით — გემრიელად!</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       1. მონაცემთა ბაზა: 24 კულინარიული ბარბარიზმი და ფუდ-სლენგი
+       ===================================================================== */
+    const WORDS = [
+      // იარაღები (6)
+      { id: 1, wrong: 'შუმოვკა', cat: 'იარაღები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. шумовка', right: 'ქაფქირი', type: 'dict', phrase: 'შუმოვკით ამოიღე ხინკალი.', fixedPhrase: '<span class="strike-red">შუმოვკით</span> <span class="highlight-green">ქაფქირით</span> ამოიღე ხინკალი.', desc: 'დახვრეტილი კოვზი წვნიანიდან ქაფის მოსახდელად ან ცომეულის ამოსაღებად.' },
+      { id: 2, wrong: 'ვენჩიკი', cat: 'იარაღები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. венчик', right: 'სადღვები / სათქვეფი', type: 'dict', phrase: 'კვერცხი და შაქარი ვენჩიკით გათქვიფე.', fixedPhrase: 'კვერცხი და შაქარი <span class="strike-red">ვენჩიკით</span> <span class="highlight-green">სათქვეფით</span> გათქვიფე.', desc: 'მრავალმავთულიანი ხელის სათქვეფი კრემისა და ცომისთვის.' },
+      { id: 3, wrong: 'სკალკა', cat: 'იარაღები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. скалка', right: 'საბრტყელებელი / ცომის საგლინებელი', type: 'dict', phrase: 'სკალკა მომაწოდე, ცომი გავაბრტყელო.', fixedPhrase: '<span class="strike-red">სკალკა</span> <span class="highlight-green">საბრტყელებელი</span> მომაწოდე, ცომი გავაბრტყელო.', desc: 'ხის ან სილიკონის ცილინდრული იარაღი ცომის გასაგლინებლად.' },
+      { id: 4, wrong: 'პროტვინი', cat: 'იარაღები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. противень', right: 'საცხობი ფურცელი / საცხობი ლანგარი', type: 'dict', phrase: 'პროტვინზე პერგამენტი დააფინე.', fixedPhrase: '<span class="strike-red">პროტვინზე</span> <span class="highlight-green">საცხობ ფურცელზე</span> პერგამენტი დააფინე.', desc: 'ღუმელში გამოსაცხობი ბრტყელი ლითონის ფორმა (სასაუბროში „პროტივენიც“ გვხვდება).' },
+      { id: 5, wrong: 'ჩერპაკი', cat: 'იარაღები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. черпак', right: 'ჩამჩა', type: 'dict', phrase: 'ქვაბში ორი ჩერპაკი ბულიონი დაამატე.', fixedPhrase: 'ქვაბში ორი <span class="strike-red">ჩერპაკი</span> <span class="highlight-green">ჩამჩა</span> ბულიონი დაამატე.', desc: 'ღრმა, გრძელტარიანი კოვზი წვნიანების ამოსაღებად — ჩვენს მშობლიურ „ჩამჩას“ არაფერი სჯობს.' },
+      { id: 6, wrong: 'სპატულა', cat: 'იარაღები', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. spatula', right: 'სამზარეულოს ნიჩაბი', type: 'slang', phrase: 'კრემი სილიკონის სპატულით გადაანაწილე.', fixedPhrase: 'კრემი სილიკონის <span class="strike-red">სპატულით</span> <span class="highlight-green">სამზარეულოს ნიჩბით</span> გადაანაწილე.', desc: 'ბოლო წლებში კულინარიული ვიდეოებიდან შემოპარული ინგლისური კალკი.' },
+
+      // ტექნიკა (6)
+      { id: 7, wrong: 'დარედიუსება', cat: 'ტექნიკა', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. reduce / reduction', right: 'ჩადუღება / დადუღებით შესქელება', type: 'slang', phrase: 'ღვინის სოუსი ნახევარზე დავარედიუსოთ.', fixedPhrase: 'ღვინის სოუსი ნახევარზე <span class="strike-red">დავარედიუსოთ</span> <span class="highlight-green">ჩავადუღოთ</span>.', desc: 'სითხის ნელ ცეცხლზე ამოშრობა უფრო მძაფრი გემოსა და სისქის მისაღებად.' },
+      { id: 8, wrong: 'პლეიტინგი', cat: 'ტექნიკა', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. plating', right: 'თეფშზე გაწყობა / კერძის გაფორმება', type: 'slang', phrase: 'დღეს კერძის პლეიტინგზე ვიმუშავეთ.', fixedPhrase: 'დღეს კერძის <span class="strike-red">პლეიტინგზე</span> <span class="highlight-green">თეფშზე გაწყობაზე</span> ვიმუშავეთ.', desc: 'რესტორნებისა და კულინარიული შოუების გავლენით გავრცელებული სიტყვა.' },
+      { id: 9, wrong: 'პასირება', cat: 'ტექნიკა', originKey: 'fr', originLabel: 'ფრანგ./ლათ.-დან', etym: 'ფრანგ.→რუს. пассеровать', right: 'მსუბუქად მოთუშვა / მოხრაკვა', type: 'dict', phrase: 'ხახვი და სტაფილო ზეთში მოვაპასიროთ.', fixedPhrase: 'ხახვი და სტაფილო ზეთში <span class="strike-red">მოვაპასიროთ</span> <span class="highlight-green">მსუბუქად მოვთუშოთ</span>.', desc: 'ბოსტნეულის ნელ ცეცხლზე ცოტაოდენ ცხიმში შერბილება დაბრაწვის გარეშე.' },
+      { id: 10, wrong: 'ზაჟარკა', cat: 'ტექნიკა', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. зажарка', right: 'მოხრაკული ბოსტნეული / შესაკმაზი', type: 'dict', phrase: 'წვნიანისთვის ზაჟარკა უკვე გავაკეთე.', fixedPhrase: 'წვნიანისთვის <span class="strike-red">ზაჟარკა</span> <span class="highlight-green">მოხრაკული ბოსტნეული</span> უკვე გავაკეთე.', desc: 'წვნიანში ჩასამატებელი მოხრაკული ხახვი, სტაფილო და პომიდორი (მსგავსია „ზაპრავკა“ → შესაკმაზი).' },
+      { id: 11, wrong: 'გლაზაჟი', cat: 'ტექნიკა', originKey: 'fr', originLabel: 'ფრანგ./ლათ.-დან', etym: 'ფრანგ.→რუს. глазирование', right: 'მომინანქრება / მოჭიქვა', type: 'dict', phrase: 'ტორტს შოკოლადის გლაზაჟი მოვასხათ.', fixedPhrase: 'ტორტს შოკოლადის <span class="strike-red">გლაზაჟი</span> <span class="highlight-green">მომინანქრება</span> მოვასხათ.', desc: 'ნამცხვრის ან კერძის პრიალა ტკბილი ან სოუსიანი ფენით დაფარვა („გლაზურებაც“ გამოიყენება).' },
+      { id: 12, wrong: 'პორცია', cat: 'ტექნიკა', originKey: 'fr', originLabel: 'ფრანგ./ლათ.-დან', etym: 'ლათ.→რუს. порция', right: 'ულუფა / ულუფებად დაყოფა', type: 'dict', phrase: 'სალათი ოთხ პორციად გავანაწილოთ.', fixedPhrase: 'სალათი ოთხ <span class="strike-red">პორციად</span> <span class="highlight-green">ულუფად</span> გავანაწილოთ.', desc: 'ერთი ადამიანისთვის განკუთვნილი კერძის ზომა; „ულუფა“ სუფთა ქართული შესატყვისია.' },
+
+      // ინგრედიენტები (6)
+      { id: 13, wrong: 'პროსლოიკა', cat: 'ინგრედიენტები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. прослойка', right: 'შუა ფენა / ფენა', type: 'dict', phrase: 'მარწყვის პროსლოიკა უხდება ამ ბისკვიტს.', fixedPhrase: 'მარწყვის <span class="strike-red">პროსლოიკა</span> <span class="highlight-green">შუა ფენა</span> უხდება ამ ბისკვიტს.', desc: 'განსაკუთრებით ხშირია ქართულ საკონდიტრო რეცეპტებსა და მოკლე ვიდეოებში.' },
+      { id: 14, wrong: 'ნაჩინკა', cat: 'ინგრედიენტები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. начинка', right: 'გულსართი / შიგთავსი', type: 'dict', phrase: 'ღვეზელს სოკოს ნაჩინკა აქვს.', fixedPhrase: 'ღვეზელს სოკოს <span class="strike-red">ნაჩინკა</span> <span class="highlight-green">გულსართი</span> აქვს.', desc: 'ცომეულში, კანფეტში ან ტკბილეულში ჩადებული შიგთავსი.' },
+      { id: 15, wrong: 'ხრენი', cat: 'ინგრედიენტები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. хрен', right: 'პირშუშხა', type: 'dict', phrase: 'სუფრაზე ხრენის სოუსიც დავდგათ.', fixedPhrase: 'სუფრაზე <span class="strike-red">ხრენის</span> <span class="highlight-green">პირშუშხას</span> სოუსიც დავდგათ.', desc: 'მძაფრი ფესვი-სანელებელი; ბევრმა დღემდე არ იცის, რომ ქართულად „პირშუშხა“ ჰქვია.' },
+      { id: 16, wrong: 'ჩეჩევიცა', cat: 'ინგრედიენტები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. чечевица', right: 'ოსპი', type: 'dict', phrase: 'წითელი ჩეჩევიცის წვნიანი მოვხარშე.', fixedPhrase: 'წითელი <span class="strike-red">ჩეჩევიცის</span> <span class="highlight-green">ოსპის</span> წვნიანი მოვხარშე.', desc: 'პარკოსანი მცენარე და მისგან მომზადებული კერძი — ქართულად მოკლე და ლამაზია: „ოსპი“.' },
+      { id: 17, wrong: 'ტმინი', cat: 'ინგრედიენტები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. тмин', right: 'კვლიავი', type: 'dict', phrase: 'კომბოსტოს ცოტა ტმინი მოაყარე.', fixedPhrase: 'კომბოსტოს ცოტა <span class="strike-red">ტმინი</span> <span class="highlight-green">კვლიავი</span> მოაყარე.', desc: 'არომატული სანელებელი, რომელიც ხშირად ძირაშიც ეშლებათ.' },
+      { id: 18, wrong: 'სპეციები', cat: 'ინგრედიენტები', originKey: 'ru', originLabel: 'რუსულიდან', etym: 'რუს. специи', right: 'სანელებლები / საკმაზები', type: 'dict', phrase: 'ხორცი აღმოსავლური სპეციებით შევკაზმოთ.', fixedPhrase: 'ხორცი აღმოსავლური <span class="strike-red">სპეციებით</span> <span class="highlight-green">სანელებლებით</span> შევკაზმოთ.', desc: 'კერძის არომატისა და გემოს გამაძლიერებელი მცენარეული დანამატები.' },
+
+      // ფუდ-ბლოგი (6)
+      { id: 19, wrong: 'კრისპი', cat: 'ფუდ-ბლოგი', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. crispy', right: 'ხრაშუნა', type: 'slang', phrase: 'ამ კარტოფილს საოცარი კრისპი ქერქი აქვს.', fixedPhrase: 'ამ კარტოფილს საოცარი <span class="strike-red">კრისპი</span> <span class="highlight-green">ხრაშუნა</span> ქერქი აქვს.', desc: 'ფუდ-ბლოგერულ ვიდეოებში გავრცელებული სიტყვა, როცა ქართული „ხრაშუნა“ ბევრად უფრო ზუსტად „ხმაურობს“.' },
+      { id: 20, wrong: 'ფლაფი', cat: 'ფუდ-ბლოგი', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. fluffy', right: 'ფაფუკი / ჰაეროვანი', type: 'slang', phrase: 'ბლინები ძალიან ფლაფი გამოვიდა.', fixedPhrase: 'ბლინები ძალიან <span class="strike-red">ფლაფი</span> <span class="highlight-green">ფაფუკი</span> გამოვიდა.', desc: 'რბილი, აფუებული ტექსტურის აღმნიშვნელი მოდური ინგლისიზმი.' },
+      { id: 21, wrong: 'ჯუსი', cat: 'ფუდ-ბლოგი', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. juicy', right: 'წვნიანი', type: 'slang', phrase: 'ეს ბურგერი ზედმეტად ჯუსია.', fixedPhrase: 'ეს ბურგერი ზედმეტად <span class="strike-red">ჯუსია</span> <span class="highlight-green">წვნიანია</span>.', desc: 'წვენით მდიდარი ხორცის, ხილის ან ბურგერის აღსაწერად.' },
+      { id: 22, wrong: 'ფეარინგი', cat: 'ფუდ-ბლოგი', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. food pairing', right: 'გემოების შეხამება', type: 'slang', phrase: 'ღვინისა და ყველის მაგარი ფეარინგია.', fixedPhrase: 'ღვინისა და ყველის მაგარი <span class="strike-red">ფეარინგია</span> <span class="highlight-green">გემოების შეხამებაა</span>.', desc: 'კერძების, ინგრედიენტებისა და სასმელების ჰარმონიული შეწყობა.' },
+      { id: 23, wrong: 'სტარტერი', cat: 'ფუდ-ბლოგი', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. starter', right: 'წასახემსებელი / სადილისწინა კერძი', type: 'slang', phrase: 'სტარტერად ბრუსკეტა შევუკვეთოთ.', fixedPhrase: '<span class="strike-red">სტარტერად</span> <span class="highlight-green">წასახემსებლად</span> ბრუსკეტა შევუკვეთოთ.', desc: 'მთავარ კერძამდე მისართმევი მსუბუქი კერძი.' },
+      { id: 24, wrong: 'სპრედი', cat: 'ფუდ-ბლოგი', originKey: 'en', originLabel: 'ინგლისურიდან', etym: 'ინგლ. spread', right: 'წასასმელი კრემი / პასტა', type: 'slang', phrase: 'პურზე ნიგვზის სპრედი გადაუსვი.', fixedPhrase: 'პურზე ნიგვზის <span class="strike-red">სპრედი</span> <span class="highlight-green">წასასმელი პასტა</span> გადაუსვი.', desc: 'პურზე გადასასმელი რბილი მასა (კარაქის, ყველის, თხილისა და სხვ.).' }
+    ];
+
+    /* =====================================================================
+       2. მორბენალი ლენტი (Marquee)
+       ===================================================================== */
+    const marqueePairs = [
+      ['შუმოვკა', 'ქაფქირი'],
+      ['დარედიუსება', 'ჩადუღება'],
+      ['პროსლოიკა', 'შუა ფენა'],
+      ['ფლაფი', 'ფაფუკი'],
+      ['ხრენი', 'პირშუშხა'],
+      ['პლეიტინგი', 'თეფშზე გაწყობა'],
+      ['ჩეჩევიცა', 'ოსპი'],
+      ['ტმინი', 'კვლიავი']
+    ];
+
+    function initMarquee() {
+      const track = document.getElementById('marquee-track');
+      const html = marqueePairs.map(([w, r]) =>
+        `<span class="marquee-item"><span class="m-white">${w}</span> → <span>${r}</span> <span class="m-star">✦</span></span>`
+      ).join('');
+      track.innerHTML = html + html + html;
+    }
+
+    /* =====================================================================
+       3. წარმოშობის დიაგრამა
+       ===================================================================== */
+    function initOriginChart() {
+      const counts = {
+        ru: WORDS.filter(w => w.originKey === 'ru').length,
+        en: WORDS.filter(w => w.originKey === 'en').length,
+        fr: WORDS.filter(w => w.originKey === 'fr').length
+      };
+      const total = WORDS.length;
+      const bar = document.getElementById('origin-chart-bar');
+      const legend = document.getElementById('origin-chart-legend');
+
+      const segs = [
+        { label: 'რუსულიდან', count: counts.ru, color: '#EA580C' },
+        { label: 'ინგლისურიდან', count: counts.en, color: '#2563EB' },
+        { label: 'ფრანგ./ლათ.-დან', count: counts.fr, color: '#1F8A5B' }
+      ];
+
+      bar.innerHTML = segs.map(s => {
+        const pct = Math.round((s.count / total) * 100);
+        return `<div class="chart-seg" style="width:${(s.count / total) * 100}%; background:${s.color};">${pct}%</div>`;
+      }).join('');
+
+      legend.innerHTML = segs.map(s =>
+        `<span class="legend-item"><span class="legend-dot" style="background:${s.color};"></span>${s.label}: <strong class="mono">${s.count}</strong></span>`
+      ).join('');
+    }
+
+    /* =====================================================================
+       4. კატალოგი: ფილტრები, ძებნა, 3D ბარათები და პროგრესი (localStorage)
+       ===================================================================== */
+    const STORAGE_LEARNED = 'kitchen_georgian_learned_v1';
+    let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '[]'));
+    let activeCat = 'ყველა';
+    let activeOrigin = 'ყველა';
+    let searchQuery = '';
+    let allFlipped = false;
+
+    const CATEGORIES = ['ყველა', 'იარაღები', 'ტექნიკა', 'ინგრედიენტები', 'ფუდ-ბლოგი'];
+    const ORIGINS = [
+      { key: 'ყველა', label: 'ყველა' },
+      { key: 'ru', label: 'რუსულიდან' },
+      { key: 'en', label: 'ინგლისურიდან' },
+      { key: 'fr', label: 'ფრანგ./ლათ.-დან' },
+      { key: 'dict', label: 'ლექსიკონის ბარბარიზმები' },
+      { key: 'slang', label: 'ახალი ფუდ-სლენგი' }
+    ];
+
+    function catIcon(cat) {
+      if (cat === 'იარაღები') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v14"/><path d="M8 6c0-2.5 8-2.5 8 0s-8 6-8 6"/></svg>';
+      if (cat === 'ტექნიკა') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2c2 4 5 6 5 10a5 5 0 1 1-10 0c0-4 3-6 5-10z"/></svg>';
+      if (cat === 'ინგრედიენტები') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20c0-9 7-16 16-16 0 9-7 16-16 16z"/></svg>';
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+
+    function saveLearned() {
+      localStorage.setItem(STORAGE_LEARNED, JSON.stringify([...learnedSet]));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = learnedSet.size;
+      const pct = Math.round((count / WORDS.length) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `${count} / ${WORDS.length} (${pct}%)`;
+      document.getElementById('header-learned').textContent = `ნასწავლი: ${count} / ${WORDS.length}`;
+    }
+
+    function renderFilters() {
+      const catWrap = document.getElementById('cat-filters');
+      catWrap.innerHTML = `<span class="filter-label">კატეგორია:</span>` + CATEGORIES.map(c => {
+        const cnt = c === 'ყველა' ? WORDS.length : WORDS.filter(w => w.cat === c).length;
+        return `<button class="chip ${activeCat === c ? 'active' : ''}" data-cat="${c}">${c} (${cnt})</button>`;
+      }).join('');
+
+      const origWrap = document.getElementById('origin-filters');
+      origWrap.innerHTML = `<span class="filter-label">წყარო/ტიპი:</span>` + ORIGINS.map(o =>
+        `<button class="chip ${activeOrigin === o.key ? 'active' : ''}" data-origin="${o.key}">${o.label}</button>`
+      ).join('');
+
+      catWrap.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderFilters();
+          renderCards();
+        });
+      });
+
+      origWrap.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeOrigin = btn.dataset.origin;
+          renderFilters();
+          renderCards();
+        });
+      });
+    }
+
+    function getFilteredWords() {
+      const q = searchQuery.trim().toLowerCase();
+      return WORDS.filter(w => {
+        const matchCat = activeCat === 'ყველა' || w.cat === activeCat;
+        const matchOrigin =
+          activeOrigin === 'ყველა' ||
+          w.originKey === activeOrigin ||
+          w.type === activeOrigin;
+        const matchQuery = !q ||
+          w.wrong.toLowerCase().includes(q) ||
+          w.right.toLowerCase().includes(q) ||
+          w.phrase.toLowerCase().includes(q) ||
+          w.desc.toLowerCase().includes(q);
+        return matchCat && matchOrigin && matchQuery;
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      const list = getFilteredWords();
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">ამ ფილტრით სიტყვა ვერ მოიძებნა — სცადე სხვა საძიებო სიტყვა ან გაასუფთავე ფილტრები.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(w => {
+        const isLearned = learnedSet.has(w.id);
+        const stampHtml = w.type === 'dict'
+          ? `<span class="stamp-badge stamp-red">ბარბარიზმი!</span>`
+          : `<span class="stamp-badge stamp-blue">ფუდ-სლენგი</span>`;
+        const srcText = w.type === 'dict' ? 'ბარბარიზმების ლექსიკონი' : 'ახალი ფუდ-სლენგი';
+
+        return `
+          <div class="flip-card ${allFlipped ? 'flipped' : ''} ${isLearned ? 'is-learned' : ''}"
+               tabindex="0"
+               role="button"
+               aria-label="${w.wrong} — დააკლიკე გადასაბრუნებლად"
+               data-id="${w.id}">
+            <div class="flip-card-inner">
+              <!-- წინა მხარე -->
+              <div class="flip-face flip-front">
+                <div>
+                  <div class="card-top-meta">
+                    <div class="card-tags">
+                      <span class="tag-pill">${catIcon(w.cat)} ${w.cat}</span>
+                      <span class="tag-pill origin-${w.originKey}">${w.originLabel}</span>
+                    </div>
+                    ${stampHtml}
+                  </div>
+                  <h3 class="card-word">${w.wrong}</h3>
+                  <div class="card-etym">${w.etym}</div>
+                  <div class="card-phrase">„${w.phrase}“</div>
+                </div>
+                <div class="card-footer-hint">
+                  <span>${isLearned ? 'ნასწავლია ✓' : 'დააკლიკე გადასაბრუნებლად ↻'}</span>
+                  <span class="mono">#${String(w.id).padStart(2, '0')}</span>
+                </div>
+              </div>
+
+              <!-- უკანა მხარე -->
+              <div class="flip-face flip-back">
+                <div>
+                  <div class="card-top-meta">
+                    <span class="stamp-badge stamp-green">სწორია!</span>
+                    <span class="tag-pill origin-${w.originKey}">${w.cat}</span>
+                  </div>
+                  <div class="correct-word">${w.right}</div>
+                  <div class="corrected-sentence">${w.fixedPhrase}</div>
+                  <p class="card-desc">${w.desc}</p>
+                </div>
+                <div class="back-bottom">
+                  <span class="source-tag">${srcText}</span>
+                  <button type="button" class="learn-btn ${isLearned ? 'learned' : ''}" data-learn="${w.id}">
+                    ${isLearned ? 'ვისწავლე ✓' : 'მონიშნე: ვიცი ✓'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.learn-btn')) return;
+          card.classList.toggle('flipped');
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('flipped');
+          }
+        });
+      });
+
+      grid.querySelectorAll('.learn-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.learn);
+          const cardEl = btn.closest('.flip-card');
+          if (learnedSet.has(id)) {
+            learnedSet.delete(id);
+            btn.classList.remove('learned');
+            btn.textContent = 'მონიშნე: ვიცი ✓';
+            cardEl.classList.remove('is-learned');
+          } else {
+            learnedSet.add(id);
+            btn.classList.add('learned');
+            btn.textContent = 'ვისწავლე ✓';
+            cardEl.classList.add('is-learned');
+          }
+          saveLearned();
+        });
+      });
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      activeCat = 'ყველა';
+      activeOrigin = 'ყველა';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderFilters();
+      renderCards();
+    });
+
+    document.getElementById('btn-flip-all').addEventListener('click', (e) => {
+      allFlipped = !allFlipped;
+      e.target.textContent = allFlipped ? 'საწყისზე დაბრუნება' : 'ყველას გადაბრუნება';
+      document.querySelectorAll('.flip-card').forEach(c => c.classList.toggle('flipped', allFlipped));
+    });
+
+    // მოდალური: შემთხვევითი სიტყვა
+    function showRandomWord() {
+      const w = WORDS[Math.floor(Math.random() * WORDS.length)];
+      document.getElementById('modal-content').innerHTML = `
+        <span class="stamp-badge ${w.type === 'dict' ? 'stamp-red' : 'stamp-blue'}" style="display:inline-block;margin-bottom:10px;">
+          ${w.type === 'dict' ? 'ბარბარიზმი!' : 'ფუდ-სლენგი'}
+        </span>
+        <h3 id="modal-title" style="margin:0; font-size:1.85rem; font-weight:900;">${w.wrong}</h3>
+        <div class="mono" style="font-size:0.82rem; color:var(--ink-soft); margin:4px 0 12px;">${w.etym} • ${w.cat}</div>
+        <div style="font-size:1.3rem; font-weight:900; color:var(--green); margin-bottom:10px;">→ ${w.right}</div>
+        <div class="corrected-sentence">${w.fixedPhrase}</div>
+        <p style="margin:10px 0 0; font-size:0.9rem; color:var(--ink-soft);">${w.desc}</p>
+      `;
+      document.getElementById('random-modal').classList.add('open');
+    }
+
+    document.getElementById('btn-random').addEventListener('click', showRandomWord);
+    document.getElementById('modal-next').addEventListener('click', showRandomWord);
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('random-modal').classList.remove('open');
+    });
+    document.getElementById('random-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'random-modal') e.target.classList.remove('open');
+    });
+
+    /* =====================================================================
+       5. თამაში #1 — „იპოვე ბარბარიზმი ტექსტში!“
+       ===================================================================== */
+    const CORRECTOR_DATA = {
+      recipe: {
+        targets: {
+          'პროტვინზე': { fix: 'საცხობ ფურცელზე', note: 'პროტვინი → საცხობი ფურცელი (რუს. противень)' },
+          'ვენჩიკით': { fix: 'სათქვეფით', note: 'ვენჩიკი → სათქვეფი / სადღვები (რუს. венчик)' },
+          'პასირება': { fix: 'მსუბუქად მოთუშვა', note: 'პასირება → მსუბუქად მოთუშვა (ფრანგ.→რუს.)' },
+          'ზაჟარკა': { fix: 'მოხრაკული ბოსტნეული', note: 'ზაჟარკა → მოხრაკული ბოსტნეული (რუს. зажарка)' },
+          'ხრენი': { fix: 'პირშუშხა', note: 'ხრენი → პირშუშხა (რუს. хрен)' },
+          'პროსლოიკა': { fix: 'შუა ფენა', note: 'პროსლოიკა → შუა ფენა (რუს. прослойка)' },
+          'კრისპი': { fix: 'ხრაშუნა', note: 'კრისპი → ხრაშუნა (ინგლ. crispy)' },
+          'პლეიტინგს': { fix: 'თეფშზე გაწყობას', note: 'პლეიტინგი → თეფშზე გაწყობა (ინგლ. plating)' }
+        },
+        html: () => `
+          <h4 style="margin:0 0 10px; font-weight:900;">საავტორო რეცეპტი: სადღესასწაულო სადილი</h4>
+          <p style="margin:0;">
+            ჯერ ბოსტნეული მოამზადე და {პროტვინზე} ლამაზად გადაანაწილე. ცალკე ჯამში სოუსი {ვენჩიკით} კარგად გათქვიფე. ტაფაზე ხახვისა და სტაფილოს {პასირება} ნელ ცეცხლზე დაიწყე — ასეთი {ზაჟარკა} კერძს საოცარ არომატს მისცემს. თუ სიმძაფრე გიყვარს, ცოტა {ხრენი} დაუმატე. დესერტის ბისკვიტს მარწყვის {პროსლოიკა} მოუხდება, კარტოფილს კი {კრისპი} ქერქი. ბოლოს ლამაზ {პლეიტინგს} ნუ დაივიწყებ და სუფრაზე მიიტანე!
+          </p>
+        `
+      },
+      chat: {
+        targets: {
+          'ჩერპაკი': { fix: 'ჩამჩა', note: 'ჩერპაკი → ჩამჩა (რუს. черпак)' },
+          'შუმოვკა': { fix: 'ქაფქირი', note: 'შუმოვკა → ქაფქირი (რუს. шумовка)' },
+          'სკალკა': { fix: 'საბრტყელებელი', note: 'სკალკა → საბრტყელებელი (რუს. скалка)' },
+          'ჩეჩევიცის': { fix: 'ოსპის', note: 'ჩეჩევიცა → ოსპი (რუს. чечевица)' },
+          'დავარედიუსოთ': { fix: 'ჩავადუღოთ', note: 'დარედიუსება → ჩადუღება (ინგლ. reduce)' },
+          'ფლაფი': { fix: 'ფაფუკი', note: 'ფლაფი → ფაფუკი (ინგლ. fluffy)' },
+          'ჯუსი': { fix: 'წვნიანი', note: 'ჯუსი → წვნიანი (ინგლ. juicy)' },
+          'ნაჩინკა': { fix: 'გულსართი', note: 'ნაჩინკა → გულსართი (რუს. начинка)' }
+        },
+        html: () => `
+          <div class="chat-bubble">
+            <div class="chat-sender"><span>ნინო</span><span class="mono">18:12</span></div>
+            ბავშვებო, {ჩერპაკი} და {შუმოვკა} სად დევს? წვნიანს ვიღებ და ვერ ვიპოვე!
+          </div>
+          <div class="chat-bubble me">
+            <div class="chat-sender"><span>გიორგი</span><span class="mono">18:13</span></div>
+            ზედა უჯრაშია, {სკალკა} სადაც ინახება, ზუსტად იქ. მერე {ჩეჩევიცის} წვნიანი მეც დამისხი რა.
+          </div>
+          <div class="chat-bubble">
+            <div class="chat-sender"><span>თამარი</span><span class="mono">18:14</span></div>
+            სოუსი ცოტა {დავარედიუსოთ} თორემ თხელია. ისე, გუშინდელი ბლინები ძაან {ფლაფი} გამოგივიდათ!
+          </div>
+          <div class="chat-bubble me">
+            <div class="chat-sender"><span>გიორგი</span><span class="mono">18:15</span></div>
+            მადლობა! ბურგერიც მაგარი {ჯუსი} იყო და ღვეზელის {ნაჩინკა} საერთოდ სასწაული გამოვიდა.
+          </div>
+        `
+      }
+    };
+
+    let currentTab = 'recipe';
+    let foundTokens = new Set();
+
+    function tokenizeText(rawHtml, targets) {
+      // {სიტყვა} ველები გადაგვყავს სამიზნე ტოკენებად, დანარჩენი სიტყვები კი — ჩვეულებრივ კლიკაბელურად
+      const parts = rawHtml.split(/(\{[^}]+\}|<[^>]+>)/g);
+      return parts.map(part => {
+        if (!part) return '';
+        if (part.startsWith('<')) return part;
+        if (part.startsWith('{') && part.endsWith('}')) {
+          const word = part.slice(1, -1);
+          return `<span class="token" data-target="${word}">${word}</span>`;
+        }
+        return part.replace(/([ა-ჰ]+)/g, `<span class="token" data-plain="1">$1</span>`);
+      }).join('');
+    }
+
+    function renderCorrector() {
+      foundTokens = new Set();
+      const data = CORRECTOR_DATA[currentTab];
+      const stage = document.getElementById('text-stage');
+      stage.innerHTML = tokenizeText(data.html(), data.targets);
+      document.getElementById('corrector-toast').textContent = '';
+      document.getElementById('corrector-win').classList.remove('show');
+      updateNotebook();
+
+      stage.querySelectorAll('.token').forEach(tok => {
+        tok.addEventListener('click', () => {
+          const target = tok.dataset.target;
+          if (target) {
+            if (foundTokens.has(target)) return;
+            markTokenFound(tok, target);
+          } else {
+            tok.classList.remove('shake');
+            void tok.offsetWidth;
+            tok.classList.add('shake');
+            document.getElementById('corrector-toast').textContent = 'ეს სუფთა ქართულია, არ შეეხო! 😊';
+          }
+        });
+      });
+    }
+
+    function markTokenFound(tok, word) {
+      const info = CORRECTOR_DATA[currentTab].targets[word];
+      if (!info || foundTokens.has(word)) return;
+      foundTokens.add(word);
+      tok.classList.remove('hint-glow');
+      tok.classList.add('found');
+      tok.insertAdjacentHTML('afterend', `<span class="token-fix">${info.fix}</span>`);
+      document.getElementById('corrector-toast').textContent = `სწორია! „${word}“ → „${info.fix}“`;
+      updateNotebook();
+
+      const total = Object.keys(CORRECTOR_DATA[currentTab].targets).length;
+      if (foundTokens.size === total) {
+        document.getElementById('corrector-win').classList.add('show');
+        launchConfetti();
+      }
+    }
+
+    function updateNotebook() {
+      const data = CORRECTOR_DATA[currentTab];
+      const total = Object.keys(data.targets).length;
+      document.getElementById('found-counter').textContent = `${foundTokens.size} / ${total}`;
+      const list = document.getElementById('notebook-list');
+      if (!foundTokens.size) {
+        list.innerHTML = `<li style="font-size:0.86rem;color:var(--ink-soft);">აქ გამოჩნდება შენ მიერ ნაპოვნი ბარბარიზმები და მათი სწორი შესატყვისები.</li>`;
+        return;
+      }
+      list.innerHTML = [...foundTokens].map(w =>
+        `<li class="notebook-item"><strong>${w}</strong> → <span style="color:var(--green);font-weight:900;">${data.targets[w].fix}</span><div style="font-size:0.78rem;color:var(--ink-soft);margin-top:2px;">${data.targets[w].note}</div></li>`
+      ).join('');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        renderCorrector();
+      });
+    });
+
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      const hidden = [...document.querySelectorAll('#text-stage .token[data-target]')]
+        .filter(el => !foundTokens.has(el.dataset.target));
+      if (!hidden.length) return;
+      document.querySelectorAll('.hint-glow').forEach(el => el.classList.remove('hint-glow'));
+      hidden[0].classList.add('hint-glow');
+      hidden[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('corrector-toast').textContent = 'მინიშნება: ყვითლად გაბრწყინებული სიტყვა შეამოწმე!';
+    });
+
+    document.getElementById('btn-reveal-all').addEventListener('click', () => {
+      document.querySelectorAll('#text-stage .token[data-target]').forEach(el => {
+        markTokenFound(el, el.dataset.target);
+      });
+    });
+
+    document.getElementById('btn-reset-game').addEventListener('click', renderCorrector);
+
+    /* =====================================================================
+       6. თამაში #2 — ბლიც-ქვიზი (10 შერეული კითხვა)
+       ===================================================================== */
+    const QUIZ_POOL = [
+      { type: 'mcq', q: 'რომელია „შუმოვკის“ სწორი ქართული შესატყვისი?', options: ['ქაფქირი', 'ჩამჩა', 'სათქვეფი', 'ნიჩაბი'], ans: 'ქაფქირი', explain: '„შუმოვკა“ რუსული шумовка-დანაა; ქართულად ქაფქირი ჰქვია.' },
+      { type: 'mcq', q: 'რას ნიშნავს ქართულად „ხრენი“?', options: ['კვლიავი', 'ოსპი', 'პირშუშხა', 'ძირა'], ans: 'პირშუშხა', explain: 'მძაფრი ფესვი-სანელებელი, რომლის ქართული სახელიც ბევრს დავიწყებული აქვს.' },
+      { type: 'mcq', q: '„სოუსი დავარედიუსოთ“ — როგორ ითქმის სუფთა ქართულად?', options: ['სოუსი გავაციოთ', 'სოუსი ჩავადუღოთ', 'სოუსი გავთქვიფოთ', 'სოუსი დავჭრათ'], ans: 'სოუსი ჩავადუღოთ', explain: 'ინგლისური reduce ნიშნავს ჩადუღებას / დადუღებით შესქელებას.' },
+      { type: 'mcq', q: 'რომელია „ჩეჩევიცის“ ქართული სახელი?', options: ['ბარდა', 'ოსპი', 'ლობიო', 'მუხუდო'], ans: 'ოსპი', explain: '„ჩეჩევიცა“ რუსულია, ქართული მოკლე და ზუსტი შესატყვისია „ოსპი“.' },
+      { type: 'mcq', q: 'როგორ ჩავანაცვლოთ საკონდიტრო რეცეპტში სიტყვა „პროსლოიკა“?', options: ['შუა ფენა', 'ზედა ქერქი', 'მომინანქრება', 'სათქვეფი'], ans: 'შუა ფენა', explain: '„პროსლოიკა“ რუსული прослойка-ს კალკია.' },
+      { type: 'mcq', q: 'ფუდ-ბლოგერული „ფლაფი“ ქართულად არის:', options: ['ხრაშუნა', 'წვნიანი', 'ფაფუკი / ჰაეროვანი', 'მჟავე'], ans: 'ფაფუკი / ჰაეროვანი', explain: 'ინგლისური fluffy რბილ, აფუებულ ტექსტურას ნიშნავს.' },
+      { type: 'tf', q: '„საბრტყელებელი“ სწორი ქართული სიტყვაა თუ ბარბარიზმი?', options: ['სწორი ქართულია', 'ბარბარიზმია'], ans: 'სწორი ქართულია', explain: 'დიახ! „საბრტყელებელი“ („სკალკის“ ნაცვლად) სუფთა ქართული სიტყვაა.' },
+      { type: 'tf', q: '„პლეიტინგი“ სწორი ქართული სიტყვაა თუ უცხოური სლენგი/ბარბარიზმი?', options: ['სწორი ქართულია', 'ბარბარიზმია'], ans: 'ბარბარიზმია', explain: 'ინგლისური plating-ის ნაცვლად სჯობს ვთქვათ „თეფშზე გაწყობა“.' },
+      { type: 'tf', q: '„კვლიავი“ სწორი ქართული სიტყვაა თუ ბარბარიზმი?', options: ['სწორი ქართულია', 'ბარბარიზმია'], ans: 'სწორი ქართულია', explain: 'სწორია! „კვლიავი“ რუსული „ტმინის“ ქართული შესატყვისია.' },
+      { type: 'tf', q: '„ნაჩინკა“ სწორი ქართული სიტყვაა თუ ბარბარიზმი?', options: ['სწორი ქართულია', 'ბარბარიზმია'], ans: 'ბარბარიზმია', explain: '„ნაჩინკა“ რუსულია; ქართულად არის „გულსართი“ ან „შიგთავსი“.' }
+    ];
+
+    let quizItems = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizMistakes = [];
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function startQuiz() {
+      quizItems = shuffle(QUIZ_POOL).map(item => ({
+        ...item,
+        options: item.type === 'mcq' ? shuffle(item.options) : item.options
+      }));
+      quizIdx = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizMistakes = [];
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('quiz-card');
+      if (quizIdx >= quizItems.length) {
+        let rank = 'ქართული ენის შეფ-ოსტატი!';
+        if (quizScore <= 3) rank = '„ზაჟარკის“ ფანი — გადახედე ბარათებს!';
+        else if (quizScore <= 6) rank = 'სამზარეულოს სტაჟიორი — კარგი დასაწყისია!';
+        else if (quizScore <= 8) rank = 'სუ-შეფი — სუფთა ქართულს მაგრად ფლობ!';
+
+        if (quizScore >= 9) launchConfetti();
+
+        const mistakesHtml = quizMistakes.length
+          ? `<div style="text-align:left;margin-top:20px;background:var(--bg);border:var(--border);border-radius:12px;padding:14px;">
+              <strong>გადასამეორებელი კითხვები:</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;display:flex;flex-direction:column;gap:6px;">
+                ${quizMistakes.map(m => `<li>${m.q} — სწორია: <strong style="color:var(--green);">${m.ans}</strong></li>`).join('')}
+              </ul>
+            </div>`
+          : `<p style="color:var(--green);font-weight:900;">უნიკალური შედეგი — არცერთი შეცდომა!</p>`;
+
+        box.innerHTML = `
+          <div class="quiz-result-box">
+            <span class="stamp-badge stamp-green" style="display:inline-block;margin-bottom:8px;">ქვიზი დასრულდა!</span>
+            <div class="result-score">${quizScore} / ${quizItems.length}</div>
+            <div style="font-size:1.25rem;font-weight:900;margin-bottom:10px;">${rank}</div>
+            ${mistakesHtml}
+            <button class="btn btn-yellow" id="quiz-restart" style="margin-top:20px;">თავიდან თამაში ↻</button>
+          </div>
+        `;
+        document.getElementById('quiz-restart').addEventListener('click', startQuiz);
+        return;
+      }
+
+      const item = quizItems[quizIdx];
+      const pct = Math.round((quizIdx / quizItems.length) * 100);
+      box.innerHTML = `
+        <div class="quiz-hud">
+          <span class="hud-pill mono">${quizIdx + 1} / ${quizItems.length}</span>
+          <span class="hud-pill" style="background:var(--green-soft);">ქულა: ${quizScore}</span>
+          <span class="hud-pill" style="background:var(--yellow-soft);">სერია: ${quizStreak}</span>
+        </div>
+        <div class="progress-track" style="height:12px;">
+          <div class="progress-fill" style="width:${pct}%; background:var(--blue);"></div>
+        </div>
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map(opt => `<button class="quiz-opt" data-opt="${opt}">${opt}</button>`).join('')}
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div style="text-align:right;margin-top:16px;">
+          <button class="btn btn-dark btn-sm" id="quiz-next" style="display:none;">შემდეგი კითხვა →</button>
+        </div>
+      `;
+
+      box.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.opt;
+          const isOk = chosen === item.ans;
+          box.querySelectorAll('.quiz-opt').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.opt === item.ans) b.classList.add('correct');
+          });
+          if (!isOk) {
+            btn.classList.add('wrong');
+            quizStreak = 0;
+            quizMistakes.push(item);
+          } else {
+            quizScore++;
+            quizStreak++;
+          }
+          const fb = document.getElementById('quiz-feedback');
+          fb.className = `quiz-feedback show ${isOk ? 'ok' : 'no'}`;
+          fb.innerHTML = `<strong>${isOk ? 'სწორია! ' : 'არასწორია. '}</strong>${item.explain}`;
+          document.getElementById('quiz-next').style.display = 'inline-flex';
+        });
+      });
+
+      document.getElementById('quiz-next').addEventListener('click', () => {
+        quizIdx++;
+        renderQuizQuestion();
+      });
+    }
+
+    /* =====================================================================
+       7. ბონუს-სექცია: Accordion
+       ===================================================================== */
+    const ACCORDION_DATA = [
+      {
+        title: '„ჟულიენის“ მითი',
+        body: 'რუსული გავლენით ბევრგან ნაღებში გამომცხვარ სოკოს ეძახიან „ჟულიენს“. სინამდვილეში ფრანგული <em>julienne</em> დაჭრის ტექნიკაა — <strong>წვრილ ჩხირებად დაჭრა</strong>!'
+      },
+      {
+        title: '„ცედრა“ VS „ზესტი“',
+        body: 'ციტრუსის კანის თხელ, არომატულ ფენას ქართულში უკვე დამკვიდრებული ნასესხობა <strong>„ცედრა“</strong> ჰქვია და ლექსიკონებშიცაა. ინგლისური <strong>„ზესტი“</strong> (zest) მისი ზედმეტი დუბლიკატია.'
+      },
+      {
+        title: '„მიზანპლასი“ (mise en place)',
+        body: 'ფრანგული პროფესიული ტერმინი („ყველაფერი თავის ადგილზე“). რესტორნის სამზარეულოში გამართლებულია, მაგრამ ყოველდღიურ საუბარში გაცილებით ბუნებრივია: <strong>„ინგრედიენტები წინასწარ მოვამზადე“</strong>.'
+      },
+      {
+        title: '„ბლანშირება“ (blanchir)',
+        body: 'ტექნიკური კულინარიული ტერმინია, თუმცა ქართულში მოკლე, ზუსტი და ძალიან ლამაზი შესატყვისიც გვაქვს — <strong>მოთუთქვა</strong>.'
+      }
+    ];
+
+    function initAccordion() {
+      const wrap = document.getElementById('accordion-list');
+      wrap.innerHTML = ACCORDION_DATA.map((item, idx) => `
+        <div class="acc-item ${idx === 0 ? 'open' : ''}">
+          <button class="acc-trigger" type="button">
+            <span>${item.title}</span>
+            <span class="acc-arrow">▾</span>
+          </button>
+          <div class="acc-body">${item.body}</div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('.acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.acc-item').classList.toggle('open');
+        });
+      });
+    }
+
+    /* =====================================================================
+       8. სტიკერ-დაფა — „დაამატე შენი ბარბარიზმი“ (localStorage)
+       ===================================================================== */
+    const STORAGE_STICKERS = 'kitchen_georgian_stickers_v1';
+    const DEFAULT_STICKERS = [
+      { id: 'def-1', wrong: 'შაველი', right: 'მჟაუნა', origin: 'რუსული', example: '„შაველის წვნიანი გავაკეთოთ.“' },
+      { id: 'def-2', wrong: 'იმბირი', right: 'კოჭა / ჯანჯაფილი', origin: 'რუსული', example: '„ჩაიში ცოტა იმბირი ჩაახეხე.“' }
+    ];
+
+    let userStickers = JSON.parse(localStorage.getItem(STORAGE_STICKERS) || 'null') || DEFAULT_STICKERS;
+
+    function saveStickers() {
+      localStorage.setItem(STORAGE_STICKERS, JSON.stringify(userStickers));
+    }
+
+    function renderStickers() {
+      const grid = document.getElementById('stickers-grid');
+      if (!userStickers.length) {
+        grid.innerHTML = `<div class="empty-state">დაფა ცარიელია — დაამატე შენი პირველი სტიკერი!</div>`;
+        return;
+      }
+      grid.innerHTML = userStickers.map(s => `
+        <div class="user-sticker">
+          <button class="del-sticker" data-del="${s.id}" aria-label="სტიკერის წაშლა">✕</button>
+          <span class="tag-pill" style="align-self:flex-start;">${s.origin}</span>
+          <div style="font-size:1.18rem;font-weight:900;">
+            <span class="strike-red">${s.wrong}</span> → <span style="color:var(--green);">${s.right}</span>
+          </div>
+          ${s.example ? `<div style="font-size:0.85rem;color:var(--ink-soft);">${s.example}</div>` : ''}
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.del-sticker').forEach(btn => {
+        btn.addEventListener('click', () => {
+          userStickers = userStickers.filter(s => s.id !== btn.dataset.del);
+          saveStickers();
+          renderStickers();
+        });
+      });
+    }
+
+    document.getElementById('add-word-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wrong = document.getElementById('inp-wrong').value.trim();
+      const right = document.getElementById('inp-right').value.trim();
+      const origin = document.getElementById('inp-origin').value;
+      const example = document.getElementById('inp-example').value.trim();
+      if (!wrong || !right) return;
+
+      userStickers.unshift({
+        id: 'u-' + Date.now(),
+        wrong,
+        right,
+        origin,
+        example
+      });
+      saveStickers();
+      renderStickers();
+      e.target.reset();
+    });
+
+    /* =====================================================================
+       9. კონფეტის ეფექტი (სუფთა CSS/JS) და მობილური მენიუ
+       ===================================================================== */
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      const colors = ['#E6392E', '#1F8A5B', '#FACC15', '#2563EB', '#EA580C'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+    }
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ინიციალიზაცია
+    initMarquee();
+    initOriginChart();
+    renderFilters();
+    renderCards();
+    updateProgressUI();
+    renderCorrector();
+    startQuiz();
+    initAccordion();
+    renderStickers();
+  </script>
+</body>
+</html>
